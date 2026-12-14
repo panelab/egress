@@ -40,9 +40,12 @@ QString tailscaleBinary()
             return found;
         const QStringList candidates = {
 #if defined(Q_OS_MACOS)
-            QStringLiteral("/Applications/Tailscale.app/Contents/MacOS/Tailscale"),
+            // Opened from Finder the PATH is only /usr/bin:/bin:/usr/sbin:/sbin. The CLI shim the
+            // Tailscale app installs first; the app binary itself works too, as a CLI only with
+            // TAILSCALE_BE_CLI=1 (main.cpp sets it), otherwise it tries to start a second GUI.
             QStringLiteral("/usr/local/bin/tailscale"),
             QStringLiteral("/opt/homebrew/bin/tailscale"),
+            QStringLiteral("/Applications/Tailscale.app/Contents/MacOS/Tailscale"),
 #elif defined(Q_OS_WIN)
             QStringLiteral("C:/Program Files/Tailscale/tailscale.exe"),
 #else

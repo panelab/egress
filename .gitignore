@@ -4,3 +4,5 @@ CMakeLists.txt.user
 .DS_Store
 build-release/
 dist/
+# Sparkle private key exports: never commit
+*.key

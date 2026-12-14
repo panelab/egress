@@ -59,6 +59,10 @@ static int headless(int argc, char *argv[])
 
 int main(int argc, char *argv[])
 {
+#if defined(Q_OS_MACOS)
+    // Tailscale.app's binary answers as the CLI only with this set (see platform::tailscaleBinary).
+    qputenv("TAILSCALE_BE_CLI", "1");
+#endif
     for (int i = 1; i < argc; ++i)
         if (std::strcmp(argv[i], "--headless") == 0)
             return headless(argc, argv);
