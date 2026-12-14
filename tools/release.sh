@@ -49,7 +49,7 @@ cask "egress" do
   # Egress updates itself (Egress > Check for Updates…).
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Egress.app"
 
@@ -75,6 +75,8 @@ if ! grep -q 'panelab/tap/egress' README.md; then
 # Egress for Homebrew
 
 ```sh
+brew tap panelab/tap
+brew trust --cask panelab/tap/egress
 brew install --cask panelab/tap/egress
 ```
 
@@ -86,4 +88,4 @@ git add -A
 git commit -q -m "egress $VERSION"
 git push -q
 echo "Released v$VERSION: https://github.com/$REPO/releases/tag/v$VERSION"
-echo "brew install --cask panelab/tap/egress"
+echo "brew tap panelab/tap && brew trust --cask panelab/tap/egress && brew install --cask panelab/tap/egress"

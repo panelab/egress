@@ -12,6 +12,8 @@ talk to which hosts. It reads statistics only; it never captures packet contents
 macOS 14.4 or later on Apple silicon:
 
 ```sh
+brew tap panelab/tap
+brew trust --cask panelab/tap/egress
 brew install --cask panelab/tap/egress
 ```
 
