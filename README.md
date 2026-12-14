@@ -1,4 +1,4 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<img src="assets/icon-512.png" width="96" height="96" alt="Egress icon">
 
 # Egress
 
@@ -6,6 +6,21 @@ A cross-platform network visualizer (Qt Quick + C++20). See where your traffic g
 which interface, which VPN or overlay (Tailscale, WireGuard, Mullvad, NordVPN, Proton, WARP,
 ZeroTier, …), which DNS resolvers, which public IP and country you exit from, and which apps
 talk to which hosts. It reads statistics only; it never captures packet contents.
+
+## Install
+
+macOS 14.4 or later on Apple silicon:
+
+```sh
+brew install --cask panelab/tap/egress
+```
+
+Or download the DMG from [Releases](https://github.com/panelab/egress/releases/latest) and drag Egress
+to Applications. The app isn't notarized yet. The Homebrew cask clears the quarantine flag for you. For
+the DMG, right-click Egress and choose Open the first time.
+
+Egress updates itself through [Sparkle](https://sparkle-project.org): it checks once a day and asks
+before installing. You can also choose **Egress > Check for Updates…**.
 
 ## Pages
 
@@ -99,6 +114,20 @@ Tailscale IP, port 47760. The response is a JSON snapshot: rates, link, tunnel, 
 - It binds only to the tailnet address and answers only tailnet peers.
 - Other copies on your tailnet poll it every 5 s, only while the Machines page is open.
 - A headless instance uses about 0.2 % CPU and 10 MB.
+
+## Releasing (macOS)
+
+1. Bump `project(Egress VERSION …)` in `CMakeLists.txt` and commit.
+2. Run `tools/release.sh [notes.md]`. It:
+   - builds and bundles Qt and Sparkle (`tools/package-macos.sh`);
+   - makes `dist/Egress-<version>-arm64.dmg`, then signs it with the Sparkle key for keychain account `egress` and writes `dist/appcast.xml`;
+   - publishes the GitHub release;
+   - updates `Casks/egress.rb` in [panelab/homebrew-tap](https://github.com/panelab/homebrew-tap).
+
+The app reads the appcast from `releases/latest/download/appcast.xml`. Back up the signing key, because
+without it no installed copy will accept an update:
+`generate_keys --account egress -x egress-sparkle.key` (from the Sparkle distribution). The public half is
+`assets/sparkle-public-key.txt`. To redraw the icon, edit `assets/icon.svg` and run `tools/make-icns`.
 
 ## Layout
 

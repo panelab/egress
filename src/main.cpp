@@ -1,4 +1,5 @@
 #include "Monitor.h"
+#include "platform/Updater.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -64,7 +65,9 @@ int main(int argc, char *argv[])
 
     QGuiApplication app(argc, argv);
     setIdentity();
+    QGuiApplication::setApplicationVersion(QStringLiteral(EGRESS_VERSION));
     migrateFromOldName();
+    startUpdater();
 
     // Platform text rasterizer: same glyphs, hinting and weight as native apps (Qt's default
     // distance-field text looks softer and lighter at UI sizes).

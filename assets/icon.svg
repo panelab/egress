@@ -1,4 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#d97706"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="600" fill="#ffffff">N</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Egress: three apps' traffic merges, passes through the tunnel and leaves as one route.
+       macOS icon grid: 824 px body at 100 px, 185 px corners. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C2C4C"/>
+      <stop offset="1" stop-color="#0A101F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="640" cy="512" r="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flow" x1="230" y1="0" x2="820" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="0.55" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#glow)"/>
+  <rect x="101" y="101" width="822" height="822" rx="184" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+
+  <!-- Streams from three apps, merging. -->
+  <g fill="none" stroke="url(#flow)" stroke-width="44" stroke-linecap="round">
+    <path d="M 250 330 C 390 330 400 512 520 512"/>
+    <path d="M 250 512 L 520 512"/>
+    <path d="M 250 694 C 390 694 400 512 520 512"/>
+  </g>
+  <g fill="#0A101F" stroke="url(#flow)" stroke-width="22">
+    <circle cx="250" cy="330" r="38"/>
+    <circle cx="250" cy="512" r="38"/>
+    <circle cx="250" cy="694" r="38"/>
+  </g>
+
+  <!-- The tunnel, then one route out. -->
+  <rect x="484" y="436" width="200" height="152" rx="76" fill="#0A101F" fill-opacity="0.65"
+        stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="36"/>
+  <path d="M 520 512 L 806 512" fill="none" stroke="url(#flow)" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 724 418 L 818 512 L 724 606" fill="none" stroke="url(#flow)" stroke-width="58"
+        stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

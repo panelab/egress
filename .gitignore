@@ -2,3 +2,5 @@ build/
 .qt/
 CMakeLists.txt.user
 .DS_Store
+build-release/
+dist/
